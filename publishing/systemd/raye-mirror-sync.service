@@ -1,0 +1,10 @@
+[Unit]
+Description=Raye: mirror GitHub to Codeberg, GitLab, Forgejo and dl.rayelinux.com
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/raye-mirror/env
+ExecStart=/opt/raye-bot/publishing/mirror-all
+TimeoutStartSec=1800

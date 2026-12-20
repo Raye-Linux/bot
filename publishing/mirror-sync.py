@@ -20,7 +20,7 @@ only through the environment, never argv.
 import base64, os, pathlib, subprocess, sys
 
 REPOS = ("account apps archive bot community desktop files handbook installer iso "
-         "kernel security settings store theme update website wine").split()
+         "kernel raye-arch raye-shade settings store theme update website wine").split()
 GITLAB_PATH = {"files": "raye-files", "update": "raye-update"}
 STAGE = pathlib.Path(os.environ.get("RAYE_MIRROR_STAGE", "/var/tmp/raye/mirror"))
 FORGEJO = os.environ.get("FORGEJO_PUSH_URL", "https://git.rayelinux.com")

@@ -73,6 +73,15 @@ repository to Codeberg, GitLab, git.rayelinux.com and dl.rayelinux.com/git:
 Keys come from files named in the environment (see [`.env.example`](.env.example)),
 never from the command line.
 
+## Packages and help
+
+This repository makes no package: the bot and the tools run on Raye's servers.
+
+- Where everything is: [the map of Raye's repositories](https://github.com/Raye-Linux)
+- Send a change: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Ask a question: `#development` on [Discord](https://discord.gg/rayelinux)
+- Report a bug: [an issue here](https://github.com/Raye-Linux/bot/issues)
+
 ## License
 
 GPL-3.0-or-later (`LICENSE`).

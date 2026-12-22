@@ -10,7 +10,7 @@ sys.path.insert(0, f"{SRC}/iso/tools")
 import importlib.machinery, importlib.util
 loader = importlib.machinery.SourceFileLoader("publish_r2", f"{SRC}/iso/tools/publish-r2")
 spec = importlib.util.spec_from_loader("publish_r2", loader); pr2 = importlib.util.module_from_spec(spec); loader.exec_module(pr2)
-REPOS = "account apps archive bot community desktop files handbook installer iso kernel raye-arch raye-shade settings store theme update website wine".split()
+REPOS = "account apps archive bot community desktop files handbook installer iso kernel package-files raye-arch raye-desktop raye-proton raye-shade settings store theme update website wine".split()
 STAGE = pathlib.Path(os.environ.get("RAYE_GIT_MIRROR_STAGE", "/var/tmp/raye/git-mirror"))
 BARE = pathlib.Path(os.environ.get("RAYE_MIRROR_STAGE", "/var/tmp/raye/mirror"))
 values = pr2.read_env(os.environ.get("RAYE_R2_ENV", "/etc/raye-mirror/r2.env"))

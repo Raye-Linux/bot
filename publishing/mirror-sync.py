@@ -20,7 +20,7 @@ only through the environment, never argv.
 import base64, os, pathlib, subprocess, sys
 
 REPOS = ("account apps archive bot community desktop files handbook installer iso "
-         "kernel raye-arch raye-shade settings store theme update website wine").split()
+         "kernel package-files raye-arch raye-desktop raye-proton raye-shade settings store theme update website wine").split()
 GITLAB_PATH = {"files": "raye-files", "update": "raye-update"}
 STAGE = pathlib.Path(os.environ.get("RAYE_MIRROR_STAGE", "/var/tmp/raye/mirror"))
 FORGEJO = os.environ.get("FORGEJO_PUSH_URL", "https://git.rayelinux.com")
@@ -84,7 +84,8 @@ def push(bare, refs, url, user, token, check):
     for line in r.stdout.splitlines():
         if "\t" in line:
             sha, ref = line.split("\t")
-            have[ref] = sha[:7]
+            if not ref.endswith("^{}"):  # peeled line of an annotated tag, not a ref
+                have[ref] = sha[:7]
     want = {ref: as_root(bare, ["rev-parse", "--short=7", ref], env).stdout.strip()
             for ref in refs}
     behind = [r for r in want if have.get(r) != want[r]]
